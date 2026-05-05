@@ -1,0 +1,17 @@
+{
+  "name": "sw-image-tracker",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Trygve Lie",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@hono/node-server": "2.0.1",
+    "hono": "4.12.16",
+    "serve-static": "2.2.1"
+  }
+}

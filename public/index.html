@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Tracker</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <h1>Image Tracker</h1>
+    <nav>
+        <a href="/" class="active">Home</a>
+        <a href="/page-ok-1.html">OK 1</a>
+        <a href="/page-ok-2.html">OK 2</a>
+        <a href="/page-404.html">404</a>
+        <a href="/page-500.html">500</a>
+    </nav>
+    <p>A prototype for tracking image load failures via a service worker. Browse the pages below;
+    open the browser DevTools console to see the service worker log failed image requests (HTTP 404 and 500).
+    Successful loads (HTTP 200) are not logged.</p>
+    <table>
+        <thead>
+            <tr><th>Page</th><th>Image URL</th><th>HTTP status</th><th>Logged by SW</th></tr>
+        </thead>
+        <tbody>
+            <tr><td><a href="/page-ok-1.html">OK 1</a></td><td>/images/alpaca.webp</td><td>200</td><td>No</td></tr>
+            <tr><td><a href="/page-ok-2.html">OK 2</a></td><td>/images/alpaca.webp</td><td>200</td><td>No</td></tr>
+            <tr><td><a href="/page-404.html">404</a></td><td>/images/missing.webp</td><td>404</td><td>Yes</td></tr>
+            <tr><td><a href="/page-500.html">500</a></td><td>/images/error.webp</td><td>500</td><td>Yes</td></tr>
+        </tbody>
+    </table>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(reg => console.log('Service worker registered:', reg.scope))
+                .catch(err => console.error('Service worker registration failed:', err));
+        }
+    </script>
+</body>
+</html>

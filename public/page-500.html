@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 – Image Tracker</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <h1>500</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/page-ok-1.html">OK 1</a>
+        <a href="/page-ok-2.html">OK 2</a>
+        <a href="/page-404.html">404</a>
+        <a href="/page-500.html" class="active">500</a>
+    </nav>
+    <p>This page loads an image where the server responds with an error (HTTP 500). The service worker will log it.</p>
+    <figure>
+        <img src="/images/error.webp" alt="A broken image" width="400" height="300">
+        <figcaption>/images/error.webp — HTTP 500</figcaption>
+    </figure>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(reg => console.log('Service worker registered:', reg.scope))
+                .catch(err => console.error('Service worker registration failed:', err));
+        }
+    </script>
+</body>
+</html>
